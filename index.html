@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact List</title>
+</head>
+
+<body>
+    <input class="input" placeholder="Digite o contato">
+    <p></p>
+    <button onclick="search()">Procura Contato</button>
+</body>
+<script>
+
+    let p = document.querySelector('p')
+    let input = document.querySelector('input')
+
+    const contacts = [
+        { name: 'Mauricio', telefone: '(71)983805681' },
+        { name: 'Lilian', telefone: '(71)984672169' },
+        { name: 'Marcelle', telefone: '(71)987993510' },
+        { name: 'Joana', telefone: '(71)981312682' }
+    ]
+
+    function search() {
+        for (let i = 0; i < contacts.length; i++) {
+            if (input.value.toLowerCase() === contacts[i].name.toLowerCase()) {
+                p.innerHTML = `Contato Encontrado Nome: ${contacts[i].name}, Telefone: ${contacts[i].telefone}`
+
+                break
+            } else {
+                p.innerHTML = 'Contato não encontrado tente novamente'
+            }
+        }
+    }
+
+</script>
+
+</html>
